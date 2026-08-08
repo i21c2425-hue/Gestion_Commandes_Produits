@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import { useEffect, useState } from 'react';
+=======
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
 import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom';
 import Produits from './pages/Produits.jsx';
 import Commandes from './pages/Commandes.jsx';
@@ -6,6 +9,7 @@ import Commandes from './pages/Commandes.jsx';
 // petites icones SVG inline (pas de dependance supplementaire a installer)
 function IconBox(props) {
   return (
+<<<<<<< HEAD
     <svg
       viewBox="0 0 24 24"
       fill="none"
@@ -15,6 +19,10 @@ function IconBox(props) {
       strokeLinejoin="round"
       {...props}
     >
+=======
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+      strokeLinecap="round" strokeLinejoin="round" {...props}>
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
       <path d="M21 8 12 3 3 8l9 5 9-5Z" />
       <path d="M3 8v8l9 5 9-5V8" />
       <path d="M12 13v8" />
@@ -24,6 +32,7 @@ function IconBox(props) {
 
 function IconClipboard(props) {
   return (
+<<<<<<< HEAD
     <svg
       viewBox="0 0 24 24"
       fill="none"
@@ -33,6 +42,10 @@ function IconClipboard(props) {
       strokeLinejoin="round"
       {...props}
     >
+=======
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+      strokeLinecap="round" strokeLinejoin="round" {...props}>
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
       <rect x="6" y="4" width="12" height="17" rx="2" />
       <path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1" />
       <path d="M9 10h6M9 14h6M9 18h3" />
@@ -40,6 +53,7 @@ function IconClipboard(props) {
   );
 }
 
+<<<<<<< HEAD
 function IconSun(props) {
   return (
     <svg
@@ -73,6 +87,8 @@ function IconMoon(props) {
   );
 }
 
+=======
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
 function NavItem({ to, icon, label, end }) {
   return (
     <NavLink
@@ -81,7 +97,11 @@ function NavItem({ to, icon, label, end }) {
       className={({ isActive }) =>
         `flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
           isActive
+<<<<<<< HEAD
             ? 'bg-white/15 text-white shadow-inner'
+=======
+            ? 'bg-white/15 text-white'
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
             : 'text-slate-300 hover:text-white hover:bg-white/10'
         }`
       }
@@ -93,6 +113,7 @@ function NavItem({ to, icon, label, end }) {
 }
 
 export default function App() {
+<<<<<<< HEAD
   // on regarde d'abord ce qui est sauvegarde, sinon on suit la preference systeme
   const [themeSombre, setThemeSombre] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -131,10 +152,25 @@ export default function App() {
                 </span>
                 <span className="block text-[11px] text-slate-400">Produits &amp; commandes</span>
               </div>
+=======
+  return (
+    <BrowserRouter>
+      <div className="min-h-screen bg-slate-50">
+        <nav className="bg-gradient-to-r from-slate-900 to-slate-800 shadow-lg">
+          <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-indigo-500 flex items-center justify-center text-white font-bold">
+                GC
+              </div>
+              <span className="font-bold text-lg text-white tracking-tight">
+                Gestion Commandes
+              </span>
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
             </div>
 
             <div className="flex items-center gap-2">
               <NavItem to="/" end icon={<IconBox className="w-4 h-4" />} label="Produits" />
+<<<<<<< HEAD
               <NavItem
                 to="/commandes"
                 icon={<IconClipboard className="w-4 h-4" />}
@@ -151,6 +187,9 @@ export default function App() {
               >
                 {themeSombre ? <IconSun className="w-5 h-5" /> : <IconMoon className="w-5 h-5" />}
               </button>
+=======
+              <NavItem to="/commandes" icon={<IconClipboard className="w-4 h-4" />} label="Commandes" />
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
             </div>
           </div>
         </nav>

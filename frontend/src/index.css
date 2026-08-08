@@ -8,20 +8,27 @@
   }
 
   body {
+<<<<<<< HEAD
     @apply bg-slate-50 text-slate-800 antialiased transition-colors duration-200;
   }
 
   html.dark body {
     @apply bg-slate-950 text-slate-100;
+=======
+    @apply bg-slate-50 text-slate-800 antialiased;
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
   }
 
   ::selection {
     @apply bg-indigo-200 text-indigo-900;
   }
+<<<<<<< HEAD
 
   html.dark ::selection {
     @apply bg-indigo-800 text-indigo-100;
   }
+=======
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
 }
 
 @layer utilities {
@@ -41,6 +48,7 @@
     }
   }
 
+<<<<<<< HEAD
   /* animations utilisees par la fenetre modale (Modal.jsx) */
   .animate-fade-in {
     animation: modalFadeIn 0.18s ease-out;
@@ -66,10 +74,13 @@
     }
   }
 
+=======
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
   .scrollbar-thin::-webkit-scrollbar {
     height: 6px;
     width: 6px;
   }
+<<<<<<< HEAD
 
   .scrollbar-thin::-webkit-scrollbar-thumb {
     @apply bg-slate-300 rounded-full;
@@ -78,4 +89,9 @@
   html.dark .scrollbar-thin::-webkit-scrollbar-thumb {
     @apply bg-slate-600;
   }
+=======
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full;
+  }
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
 }

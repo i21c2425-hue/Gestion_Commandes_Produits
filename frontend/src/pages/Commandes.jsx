@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import { useEffect, useMemo, useState } from 'react';
+=======
+import { useEffect, useState } from 'react';
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
 import axiosClient from '../api/axiosClient';
 
 const IconClipboardEmpty = (p) => (
@@ -7,6 +11,7 @@ const IconClipboardEmpty = (p) => (
     <path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1" />
   </svg>
 );
+<<<<<<< HEAD
 const IconCoin = (p) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}>
     <circle cx="12" cy="12" r="9" />
@@ -39,6 +44,15 @@ const STATUT_STYLES = {
     'bg-emerald-100 text-emerald-700 ring-emerald-300 dark:bg-emerald-900/40 dark:text-emerald-300 dark:ring-emerald-700',
   Annulee:
     'bg-red-100 text-red-700 ring-red-300 dark:bg-red-900/40 dark:text-red-300 dark:ring-red-700'
+=======
+
+const STATUT_STYLES = {
+  'En attente': 'bg-slate-100 text-slate-600 ring-slate-300',
+  Validee: 'bg-blue-100 text-blue-700 ring-blue-300',
+  Expediee: 'bg-amber-100 text-amber-700 ring-amber-300',
+  Livree: 'bg-emerald-100 text-emerald-700 ring-emerald-300',
+  Annulee: 'bg-red-100 text-red-700 ring-red-300'
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
 };
 
 export default function Commandes() {
@@ -64,13 +78,18 @@ export default function Commandes() {
   async function changerStatut(id, nouveauStatut) {
     try {
       await axiosClient.put(`/commandes/${id}/statut`, { statut: nouveauStatut });
+<<<<<<< HEAD
       // on recharge pour etre sur d'avoir la bonne valeur
       chargerCommandes();
+=======
+      chargerCommandes(); // on recharge pour etre sur d'avoir la bonne valeur
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
     } catch (err) {
       console.log(err);
     }
   }
 
+<<<<<<< HEAD
   // indicateurs rapides, calcules a partir des commandes deja chargees
   const stats = useMemo(() => {
     const total = commandes.length;
@@ -119,6 +138,17 @@ export default function Commandes() {
 
       {chargement ? (
         <div className="flex items-center justify-center py-16 text-slate-400 dark:text-slate-500 text-sm gap-2">
+=======
+  return (
+    <div className="fade-in">
+      <div className="mb-6">
+        <h1 className="text-2xl font-bold text-slate-800">Commandes</h1>
+        <p className="text-sm text-slate-500 mt-1">Suivez et mettez a jour le statut de chaque commande.</p>
+      </div>
+
+      {chargement ? (
+        <div className="flex items-center justify-center py-16 text-slate-400 text-sm gap-2">
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
           <svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none">
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
@@ -126,6 +156,7 @@ export default function Commandes() {
           Chargement des commandes...
         </div>
       ) : commandes.length === 0 ? (
+<<<<<<< HEAD
         <div className="flex flex-col items-center justify-center py-16 text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl">
           <IconClipboardEmpty className="w-10 h-10 mb-3 text-slate-300 dark:text-slate-600" />
           <p className="text-sm">Aucune commande enregistree pour le moment.</p>
@@ -135,6 +166,17 @@ export default function Commandes() {
           <div className="overflow-x-auto scrollbar-thin">
             <table className="w-full text-sm">
               <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wide">
+=======
+        <div className="flex flex-col items-center justify-center py-16 text-slate-400 bg-white border border-dashed border-slate-300 rounded-2xl">
+          <IconClipboardEmpty className="w-10 h-10 mb-3 text-slate-300" />
+          <p className="text-sm">Aucune commande enregistree pour le moment.</p>
+        </div>
+      ) : (
+        <div className="bg-white shadow-sm border border-slate-200 rounded-2xl overflow-hidden">
+          <div className="overflow-x-auto scrollbar-thin">
+            <table className="w-full text-sm">
+              <thead className="bg-slate-50 text-slate-500 text-xs uppercase tracking-wide">
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
                 <tr>
                   <th className="px-4 py-3 text-left font-semibold">N°</th>
                   <th className="px-4 py-3 text-left font-semibold">Client</th>
@@ -143,6 +185,7 @@ export default function Commandes() {
                   <th className="px-4 py-3 text-left font-semibold">Date</th>
                 </tr>
               </thead>
+<<<<<<< HEAD
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {commandes.map((c) => (
                   <tr
@@ -158,13 +201,25 @@ export default function Commandes() {
                     <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
                       {Number(c.montant_total).toLocaleString('fr-FR')} Ar
                     </td>
+=======
+              <tbody className="divide-y divide-slate-100">
+                {commandes.map((c) => (
+                  <tr key={c.id_commande} className="hover:bg-slate-50 transition-colors">
+                    <td className="px-4 py-3 font-medium text-slate-800">#{c.id_commande}</td>
+                    <td className="px-4 py-3 text-slate-600">{c.nom} {c.prenom}</td>
+                    <td className="px-4 py-3 text-slate-600">{c.montant_total} Ar</td>
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
                     <td className="px-4 py-3">
                       <select
                         value={c.statut}
                         onChange={(e) => changerStatut(c.id_commande, e.target.value)}
                         className={`text-xs font-medium rounded-full px-3 py-1.5 ring-1 ring-inset border-0 focus:outline-none focus:ring-2 focus:ring-indigo-400 cursor-pointer transition ${
+<<<<<<< HEAD
                           STATUT_STYLES[c.statut] ||
                           'bg-slate-100 text-slate-600 ring-slate-300 dark:bg-slate-700 dark:text-slate-200 dark:ring-slate-600'
+=======
+                          STATUT_STYLES[c.statut] || 'bg-slate-100 text-slate-600 ring-slate-300'
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
                         }`}
                       >
                         <option value="En attente">En attente</option>
@@ -174,7 +229,11 @@ export default function Commandes() {
                         <option value="Annulee">Annulee</option>
                       </select>
                     </td>
+<<<<<<< HEAD
                     <td className="px-4 py-3 text-slate-500 dark:text-slate-400">
+=======
+                    <td className="px-4 py-3 text-slate-500">
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
                       {new Date(c.date_commande).toLocaleDateString('fr-FR')}
                     </td>
                   </tr>
@@ -187,6 +246,7 @@ export default function Commandes() {
     </div>
   );
 }
+<<<<<<< HEAD
 
 // petite carte reutilisable pour les indicateurs en haut de page
 // (identique dans l'esprit a celle de la page Produits, pour garder un style coherent)
@@ -205,3 +265,5 @@ function CarteStat({ label, valeur, icone, couleur }) {
     </div>
   );
 }
+=======
+>>>>>>> e81233fd24eff4860a486f23304f1342dac8ce76
